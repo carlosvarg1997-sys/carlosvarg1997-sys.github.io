@@ -69,7 +69,8 @@
 
   const runTypewriter = (el, durationMs = 520, delayMs = 0) => {
     if (!el || isMotionOff()) return;
-    if (el.dataset.twDone === 'true') return;
+    if (el.dataset.twDone === 'true' || el.querySelector('.tw-word')) return;
+    el.dataset.twDone = 'true';
     if (typeof el.__origHTML !== 'string') {
       el.__origHTML = el.innerHTML;
     }
@@ -102,56 +103,101 @@
     });
 
     if (!words.length) {
+      delete el.dataset.twDone;
       restoreTypewriter(el);
       return;
     }
 
-    // Títulos a ritmo ágil (~44 ms) y copys a ~22 ms, sutil y elegante sin exagerar
+    // Títulos a ritmo editorial ágil y copys fluidos (cierre total <= ~720 ms)
     const isHeading = /^H[1-6]$/.test(el.tagName);
     const stagger = isHeading
-      ? Math.min(46, 800 / words.length)
-      : Math.min(22, 540 / words.length);
-    const fade = isHeading ? 420 : 320;
+      ? Math.min(28, 420 / words.length)
+      : Math.min(12, 380 / words.length);
+    const fade = isHeading ? 280 : 220;
     words.forEach((w, i) => {
       w.style.transitionDuration = fade + 'ms';
       w.style.transitionDelay = Math.round(delayMs + i * stagger) + 'ms';
     });
 
-    const state = { timer: 0 };
+    const totalMs = Math.round(delayMs + words.length * stagger + fade + 120);
+    const state = { timer: 0, safety: 0 };
     activeTypewriters.set(el, state);
 
-    requestAnimationFrame(() => requestAnimationFrame(() => {
-      if (activeTypewriters.get(el) !== state) return;
+    let revealed = false;
+    const reveal = () => {
+      if (revealed || activeTypewriters.get(el) !== state) return;
+      revealed = true;
+      if (state.safety) clearTimeout(state.safety);
       words.forEach(w => w.classList.remove('is-pending'));
-      el.dataset.twDone = 'true';
-    }));
+      state.timer = setTimeout(() => {
+        words.forEach(w => {
+          w.classList.remove('is-pending');
+          w.style.willChange = 'auto';
+        });
+      }, totalMs);
+    };
+
+    state.safety = setTimeout(reveal, 55);
+    requestAnimationFrame(() => requestAnimationFrame(reveal));
   };
-  // Observador de entrada para títulos y copys en las 5 pestañas
+  // Observador de entrada para títulos y copys clave en las 5 pestañas
   const initScrollTypewriter = () => {
-    const heroTargets = [
+    const heroHeadingTargets = [
       document.querySelector('.hero h1'),
       document.querySelector('.case-hero h1')
     ].filter(Boolean);
 
-    heroTargets.forEach(el => {
-      runTypewriter(el, 520, 80);
+    const heroCopyTargets = [
+      document.querySelector('.hero__content > p:not(.eyebrow):not(.hero__cred)'),
+      document.querySelector('.hero__cred'),
+      document.querySelector('.case-hero__lead')
+    ].filter(Boolean);
+
+    heroHeadingTargets.forEach(el => {
+      runTypewriter(el, 480, 20);
+    });
+    heroCopyTargets.forEach((el, idx) => {
+      runTypewriter(el, 460, 120 + idx * 90);
     });
 
     if (!('IntersectionObserver' in window)) return;
 
-    // Solo animar títulos principales para evitar parpadeos en párrafos de texto
-    const scrollTargets = [
+    const immediateTargets = new Set([...heroHeadingTargets, ...heroCopyTargets]);
+
+    const scrollHeadingTargets = [
       ...document.querySelectorAll('.portfolio-v5__section-head h2'),
       ...document.querySelectorAll('.projects-v6__copy h3'),
       ...document.querySelectorAll('.portfolio-v5__profile h2'),
-      ...document.querySelectorAll('.ai-method-card__head h3'),
+      ...document.querySelectorAll('.profile-film__copy h3'),
+      ...document.querySelectorAll('.pillar-card h3'),
+      ...document.querySelectorAll('.analytics-bar__top h3'),
+      ...document.querySelectorAll('.ai-applied__head h2'),
+      ...document.querySelectorAll('.ai-case-card h3'),
       ...document.querySelectorAll('.editorial-card h3'),
       ...document.querySelectorAll('.contact h2'),
       ...document.querySelectorAll('.case-step h2'),
+      ...document.querySelectorAll('.case-closing__head h2'),
+      ...document.querySelectorAll('.case-closing__panel h3'),
       ...document.querySelectorAll('#aporte h2'),
       ...document.querySelectorAll('.case-end h2')
-    ].filter(el => !heroTargets.includes(el));
+    ].filter(el => !immediateTargets.has(el));
 
+    const scrollCopyTargets = [
+      ...document.querySelectorAll('.portfolio-v5__section-head > p:last-child'),
+      ...document.querySelectorAll('.projects-v6__description'),
+      ...document.querySelectorAll('.method-v6__panel.is-active .method-v6__lead'),
+      ...document.querySelectorAll('.portfolio-v5__profile-lead'),
+      ...document.querySelectorAll('.pillar-card p'),
+      ...document.querySelectorAll('.analytics-bar__copy'),
+      ...document.querySelectorAll('.profile-film__statement p'),
+      ...document.querySelectorAll('.editorial-card p'),
+      ...document.querySelectorAll('.ai-case-card p'),
+      ...document.querySelectorAll('.contact > p:not(.eyebrow)'),
+      ...document.querySelectorAll('.case-step > p:not(.case-step__badge):not(.case-step__status)'),
+      ...document.querySelectorAll('.case-closing__takeaway')
+    ].filter(el => !immediateTargets.has(el));
+
+    const copySet = new Set(scrollCopyTargets);
     const seen = new WeakSet();
     const io = new IntersectionObserver(
       entries => {
@@ -159,13 +205,14 @@
           if (!entry.isIntersecting || seen.has(entry.target)) return;
           seen.add(entry.target);
           io.unobserve(entry.target);
-          runTypewriter(entry.target, 480, 20);
+          const delay = copySet.has(entry.target) ? 95 : 20;
+          runTypewriter(entry.target, 480, delay);
         });
       },
-      { rootMargin: '0px 0px -8% 0px', threshold: 0.15 }
+      { rootMargin: '0px 0px -6% 0px', threshold: 0.12 }
     );
 
-    scrollTargets.forEach(el => io.observe(el));
+    [...scrollHeadingTargets, ...scrollCopyTargets].forEach(el => io.observe(el));
   };
 
   initScrollTypewriter();
@@ -177,8 +224,12 @@
     if (isMotionOff() || !('IntersectionObserver' in window)) return;
     const cardsToReveal = [
       ...document.querySelectorAll('[data-card-reveal]'),
-      ...document.querySelectorAll('.portfolio-v5__profile-copy > p'),
-      ...document.querySelectorAll('.ai-method-step')
+      ...document.querySelectorAll('.pillar-card'),
+      ...document.querySelectorAll('.ai-workflow'),
+      ...document.querySelectorAll('.ai-case-card'),
+      ...document.querySelectorAll('.editorial-card'),
+      ...document.querySelectorAll('.case-closing__panel'),
+      ...document.querySelectorAll('.portfolio-v5__profile-copy > p')
     ];
     if (!cardsToReveal.length) return;
 
@@ -522,15 +573,22 @@
     const panes = [...journey.querySelectorAll('[data-case-panel], [data-case-pane]')];
     const status = journey.querySelector('[data-case-status]');
     let activeStep = -1;
+    let activePane = -1;
     let manualCaseLockUntil = 0;
 
-    const syncCaseVideos = (index, delayMs = 0) => {
+    const getPaneIndex = stepIdx => {
+      const raw = steps[stepIdx]?.getAttribute('data-case-pane-ref');
+      const parsed = raw !== null && raw !== '' ? Number(raw) : stepIdx;
+      return clamp(Number.isNaN(parsed) ? stepIdx : parsed, 0, Math.max(0, panes.length - 1));
+    };
+
+    const syncCaseVideos = (paneIdx, stepIdx, delayMs = 0) => {
       const isDesktopStage = window.innerWidth > 960;
       journey.querySelectorAll('video').forEach(v => v.pause());
       if (isMotionOff()) return;
       const playActive = () => {
         if (isMotionOff()) return;
-        const container = isDesktopStage ? panes[index] : steps[index]?.querySelector('.case-step__inline-media');
+        const container = isDesktopStage ? panes[paneIdx] : steps[stepIdx]?.querySelector('.case-step__inline-media');
         const vid = container?.querySelector('video');
         if (vid) vid.play().catch(() => {});
       };
@@ -543,21 +601,29 @@
       }
     };
 
-    const activateCaseStep = (index, animateCopy = false) => {
-      if (index === activeStep) return;
-      activeStep = index;
+    const activateCaseStep = (index, animateCopy = false, explicitPaneIdx = null) => {
+      const safeIndex = clamp(index, 0, Math.max(0, steps.length - 1));
+      const paneIdx = explicitPaneIdx !== null
+        ? clamp(explicitPaneIdx, 0, Math.max(0, panes.length - 1))
+        : getPaneIndex(safeIndex);
+
+      if (safeIndex === activeStep && paneIdx === activePane) return;
+      const paneChanged = paneIdx !== activePane;
+      activeStep = safeIndex;
+      activePane = paneIdx;
+
       const totalStr = String(steps.length).padStart(2, '0');
-      const currStr = String(index + 1).padStart(2, '0');
+      const currStr = String(safeIndex + 1).padStart(2, '0');
       if (status) status.textContent = `PASO ${currStr} / ${totalStr}`;
 
-      steps.forEach((step, i) => step.classList.toggle('is-active', i === index));
+      steps.forEach((step, i) => step.classList.toggle('is-active', i === safeIndex));
       tabs.forEach((tab, i) => {
-        const active = i === index;
+        const active = i === paneIdx;
         tab.classList.toggle('is-active', active);
         tab.setAttribute('aria-selected', String(active));
       });
       panes.forEach((pane, i) => {
-        const active = i === index;
+        const active = i === paneIdx;
         pane.classList.toggle('is-active', active);
         pane.hidden = !active;
         if (active) {
@@ -568,35 +634,41 @@
           pane.setAttribute('aria-hidden', 'true');
         }
       });
-      syncCaseVideos(index, animateCopy ? 0 : 800);
+      syncCaseVideos(paneIdx, safeIndex, animateCopy ? 0 : 800);
 
       if (animateCopy && !isMotionOff()) {
-        const titleEl = steps[index]?.querySelector('h2');
+        const titleEl = steps[safeIndex]?.querySelector('h2');
         if (titleEl && !titleEl.dataset.twDone) runTypewriter(titleEl, 480, 0);
-        // Sin opacidad: el panel se desliza, no se apaga (evita el velo al cambiar de caso).
-        panes[index]?.animate?.(
-          [
-            { transform: 'translate3d(14px, 0, 0)' },
-            { transform: 'translate3d(0, 0, 0)' }
-          ],
-          { duration: 340, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' }
-        );
+        if (paneChanged) {
+          panes[paneIdx]?.animate?.(
+            [
+              { transform: 'translate3d(14px, 0, 0)' },
+              { transform: 'translate3d(0, 0, 0)' }
+            ],
+            { duration: 340, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' }
+          );
+        }
       }
     };
 
     activateCaseStep(0, false);
 
-    tabs.forEach((tab, i) => {
+    tabs.forEach((tab, t) => {
       tab.addEventListener('click', () => {
-        manualCaseLockUntil = performance.now() + 700;
-        activateCaseStep(i, true);
-        trackEvent('case_step_select', { step: i + 1, page: location.pathname });
-        steps[i]?.scrollIntoView({ behavior: isMotionOff() ? 'auto' : 'smooth', block: 'center' });
+        manualCaseLockUntil = performance.now() + 750;
+        const matchingStepIdx = steps.findIndex((s, sIdx) => {
+          const ref = s.getAttribute('data-case-pane-ref');
+          return (ref !== null && ref !== '' ? Number(ref) : sIdx) === t;
+        });
+        const targetStepIdx = matchingStepIdx >= 0 ? matchingStepIdx : Math.min(t, steps.length - 1);
+        activateCaseStep(targetStepIdx, true, t);
+        trackEvent('case_step_select', { step: targetStepIdx + 1, tab: t + 1, page: location.pathname });
+        steps[targetStepIdx]?.scrollIntoView({ behavior: isMotionOff() ? 'auto' : 'smooth', block: 'center' });
       });
       tab.addEventListener('keydown', event => {
         if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
         event.preventDefault();
-        const next = (i + (event.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length;
+        const next = (t + (event.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length;
         tabs[next]?.focus();
         tabs[next]?.click();
       });
@@ -604,7 +676,7 @@
 
     steps.forEach((step, i) => {
       step.addEventListener('click', event => {
-        if (event.target.closest('a, button, video')) return;
+        if (event.target.closest('a, button, video, summary, details')) return;
         activateCaseStep(i, true);
       });
     });
@@ -621,7 +693,7 @@
             if (!Number.isNaN(idx)) activateCaseStep(idx, true);
           }
         },
-        { rootMargin: '-20% 0px -32% 0px', threshold: [0.15, 0.4, 0.7] }
+        { rootMargin: '-22% 0px -34% 0px', threshold: [0.18, 0.45, 0.72] }
       );
       steps.forEach(step => stepObserver.observe(step));
     }
@@ -637,7 +709,7 @@
         idea_id: editorialCard.getAttribute('data-editorial-card') || '',
         href
       });
-    } else if (href.includes('Carlos_Vargas_CV')) {
+    } else if (href.includes('Carlos_Vargas_CV') || href.includes('Carlos_Felipe_Vargas_Isla_CV')) {
       trackEvent('click_cv', { href });
     } else if (href.startsWith('mailto:')) {
       trackEvent('click_contact', { href });
@@ -681,7 +753,11 @@
 
   const syncWheelGeometry = index => {
     const angle = index * stepAngle;
-    const arcFill = index === 0 ? Math.round((100 / totalSteps) * 0.45) : (index / totalSteps) * 100;
+    const arcFill = index === 0
+      ? Math.round((100 / totalSteps) * 0.55)
+      : index === totalSteps - 1
+        ? 100
+        : (index / totalSteps) * 100;
     if (ring) ring.style.setProperty('--spoke-angle', `${angle}deg`);
     if (spoke) spoke.style.setProperty('--spoke-angle', `${angle}deg`);
     if (orbit) orbit.style.transform = `rotate(${angle}deg)`;
@@ -722,12 +798,14 @@
     const stepStr = String(index + 1).padStart(2, '0');
     if (number) number.textContent = stepStr;
     if (name) name.textContent = nodes[index]?.querySelector('.method-ring__node-name')?.textContent || panels[index]?.querySelector('h3')?.textContent.toLocaleUpperCase('es');
-    if (bridgeLabel) bridgeLabel.textContent = `MOMENTO ${stepStr}`;
-    ring?.setAttribute('aria-label', `Cómo trabajo en ${totalSteps} momentos: investigar, priorizar, diseñar y activar, y medir y aprender`);
+    if (bridgeLabel) bridgeLabel.textContent = index === totalSteps - 1 ? `CICLO ${stepStr} ↺ 01` : `ETAPA ${stepStr}`;
+    ring?.setAttribute('aria-label', `Metodología iterativa en ${totalSteps} momentos: investigar y comprender, definir y priorizar, diseñar y prototipar, validar e implementar, y medir y optimizar`);
     if (changed && animateTransition && !isMotionOff()) {
       const activePanel = panels[index];
       const titleEl = activePanel?.querySelector('h3');
-      if (titleEl && !titleEl.dataset.twDone) runTypewriter(titleEl, 440, 0);
+      const leadEl = activePanel?.querySelector('.method-v6__lead');
+      if (titleEl && !titleEl.dataset.twDone) runTypewriter(titleEl, 420, 0);
+      if (leadEl && !leadEl.dataset.twDone) runTypewriter(leadEl, 440, 80);
       // Sin opacidad: igual que el resto, el panel entra deslizándose sin destello.
       activePanel?.animate?.(
         [
