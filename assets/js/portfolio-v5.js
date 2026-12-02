@@ -108,18 +108,18 @@
       return;
     }
 
-    // Títulos a ritmo editorial ágil y copys fluidos (cierre total <= ~720 ms)
+    // Títulos a ritmo editorial ágil y copys fluidos (cierre total <= ~480 ms en hero)
     const isHeading = /^H[1-6]$/.test(el.tagName);
     const stagger = isHeading
-      ? Math.min(28, 420 / words.length)
-      : Math.min(12, 380 / words.length);
-    const fade = isHeading ? 280 : 220;
+      ? Math.min(18, 220 / words.length)
+      : Math.min(8, 220 / words.length);
+    const fade = isHeading ? 180 : 160;
     words.forEach((w, i) => {
       w.style.transitionDuration = fade + 'ms';
       w.style.transitionDelay = Math.round(delayMs + i * stagger) + 'ms';
     });
 
-    const totalMs = Math.round(delayMs + words.length * stagger + fade + 120);
+    const totalMs = Math.round(delayMs + words.length * stagger + fade + 80);
     const state = { timer: 0, safety: 0 };
     activeTypewriters.set(el, state);
 
@@ -137,8 +137,8 @@
       }, totalMs);
     };
 
-    state.safety = setTimeout(reveal, 55);
-    requestAnimationFrame(() => requestAnimationFrame(reveal));
+    state.safety = setTimeout(reveal, 24);
+    requestAnimationFrame(reveal);
   };
   // Observador de entrada para títulos y copys clave en las 5 pestañas
   const initScrollTypewriter = () => {
@@ -154,10 +154,10 @@
     ].filter(Boolean);
 
     heroHeadingTargets.forEach(el => {
-      runTypewriter(el, 480, 20);
+      runTypewriter(el, 320, 0);
     });
     heroCopyTargets.forEach((el, idx) => {
-      runTypewriter(el, 460, 120 + idx * 90);
+      runTypewriter(el, 320, 40 + idx * 45);
     });
 
     if (!('IntersectionObserver' in window)) return;
@@ -185,14 +185,16 @@
     const scrollCopyTargets = [
       ...document.querySelectorAll('.portfolio-v5__section-head > p:last-child'),
       ...document.querySelectorAll('.projects-v6__description'),
+      ...document.querySelectorAll('.projects-v6__proof'),
       ...document.querySelectorAll('.method-v6__panel.is-active .method-v6__lead'),
       ...document.querySelectorAll('.portfolio-v5__profile-lead'),
       ...document.querySelectorAll('.pillar-card p'),
       ...document.querySelectorAll('.analytics-bar__copy'),
       ...document.querySelectorAll('.profile-film__statement p'),
+      ...document.querySelectorAll('.about-brief__card p'),
       ...document.querySelectorAll('.editorial-card p'),
       ...document.querySelectorAll('.ai-case-card p'),
-      ...document.querySelectorAll('.contact > p:not(.eyebrow)'),
+      ...document.querySelectorAll('.contact__lead'),
       ...document.querySelectorAll('.case-step > p:not(.case-step__badge):not(.case-step__status)'),
       ...document.querySelectorAll('.case-closing__takeaway')
     ].filter(el => !immediateTargets.has(el));
@@ -282,6 +284,141 @@
   };
 
   initLateralCardReveal();
+
+  // ---------------------------------------------------------------------------
+  // 1B-bis. Coreografía progresiva al scroll (Manifiesto scrubbed + capítulos)
+  // ---------------------------------------------------------------------------
+  const initScrollChoreography = () => {
+    const scrubTargets = [...document.querySelectorAll('[data-scroll-scrub-text]')];
+    const chapters = [...document.querySelectorAll('[data-scroll-chapter]')];
+    const children = [
+      ...document.querySelectorAll('[data-reveal-child]'),
+      ...document.querySelectorAll('[data-scroll-zoom]'),
+      ...document.querySelectorAll('[data-ai-workflow]')
+    ];
+
+    chapters.forEach(ch => {
+      const chChildren = [...ch.querySelectorAll('[data-reveal-child], [data-scroll-zoom]')];
+      chChildren.forEach((el, idx) => {
+        el.style.setProperty('--stagger', String(Math.min(idx, 5)));
+      });
+    });
+
+    const scrubStates = scrubTargets.map(el => {
+      const words = [];
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      const textNodes = [];
+      while (walker.nextNode()) textNodes.push(walker.currentNode);
+      textNodes.forEach(node => {
+        const frag = document.createDocumentFragment();
+        const parts = (node.nodeValue || '').split(/(\s+)/);
+        parts.forEach(part => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) {
+            frag.append(document.createTextNode(part));
+          } else {
+            const span = document.createElement('span');
+            span.className = 'scrub-word';
+            span.textContent = part;
+            frag.append(span);
+            words.push(span);
+          }
+        });
+        node.replaceWith(frag);
+      });
+      return { el, words };
+    });
+
+    const markAllShown = () => {
+      children.forEach(el => el.classList.add('is-shown'));
+      scrubStates.forEach(({ el, words }) => {
+        el.dataset.scrubLocked = 'true';
+        words.forEach(w => w.classList.add('is-lit'));
+      });
+    };
+
+    if (isMotionOff() || !('IntersectionObserver' in window)) {
+      markAllShown();
+      return;
+    }
+
+    const sweepChildren = () => {
+      const vh = window.innerHeight || 900;
+      children.forEach(el => {
+        if (el.classList.contains('is-shown')) return;
+        const rect = el.getBoundingClientRect();
+        if (rect.top < vh * 1.02 || rect.bottom < vh) {
+          el.classList.add('is-shown');
+        }
+      });
+    };
+
+    const childObserver = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight * 1.02) {
+            entry.target.classList.add('is-shown');
+            childObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: '0px 0px -4% 0px', threshold: 0.08 }
+    );
+
+    children.forEach(el => childObserver.observe(el));
+
+    const updateScrub = () => {
+      const vh = window.innerHeight || 900;
+      scrubStates.forEach(({ el, words }) => {
+        if (!words.length || el.dataset.scrubLocked === 'true') return;
+        const rect = el.getBoundingClientRect();
+        const raw = (vh * 0.84 - rect.top) / (vh * 0.48 + rect.height * 0.45);
+        const p = clamp(raw, 0, 1);
+        const litCount = Math.ceil(p * words.length);
+        words.forEach((w, i) => {
+          w.classList.toggle('is-lit', i < litCount);
+        });
+        if (p >= 0.95 || rect.bottom < vh * 0.25) {
+          el.dataset.scrubLocked = 'true';
+          words.forEach(w => w.classList.add('is-lit'));
+        }
+      });
+      sweepChildren();
+    };
+
+    let scrubRaf = 0;
+    const onScroll = () => {
+      sweepChildren();
+      if (scrubRaf) return;
+      scrubRaf = requestAnimationFrame(() => {
+        scrubRaf = 0;
+        updateScrub();
+      });
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    window.addEventListener('hashchange', onScroll, { passive: true });
+
+    document.addEventListener('click', event => {
+      const anchor = event.target.closest('a[href^="#"]');
+      if (!anchor) return;
+      const href = anchor.getAttribute('href');
+      if (!href || href.length <= 1) return;
+      const target = document.querySelector(href);
+      if (!target) return;
+      event.preventDefault();
+      target.scrollIntoView({ behavior: isMotionOff() ? 'auto' : 'smooth', block: 'start' });
+      try {
+        history.pushState(null, '', href);
+      } catch (_) {}
+      setTimeout(onScroll, 60);
+    });
+
+    updateScrub();
+  };
+
+  initScrollChoreography();
 
   // ---------------------------------------------------------------------------
   // 1C. Escena Cinética Interactiva en el Fondo Derecho del Hero (Canvas + SVG)
