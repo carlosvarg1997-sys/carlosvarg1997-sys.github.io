@@ -1,0 +1,17 @@
+# Carlos Vargas — Product Manager Digital
+> Portafolio profesional de Carlos Felipe Vargas Isla (Santiago, Chile). Formación completada en Ingeniería en Marketing Digital (título en trámite) y Técnico en Marketing Digital (Duoc UC, 2024). Foco dual: experiencia del cliente final y operación del equipo interno, asistido por IA con revisión humana.
+
+## Contacto
+- Portafolio: https://carlosvarg1997-sys.github.io/
+- LinkedIn: https://www.linkedin.com/in/carlosvargasmkt/
+- Correo: carlosvarg1997@gmail.com
+- Teléfono: +56 9 5928 8861
+
+## Casos principales
+- [Ensutex: de web a taller](https://carlosvarg1997-sys.github.io/proyectos/ensutex.html): Negocio propio. Sitio, cotizador en 4 pasos, bandeja de atención y Sutex OS (diseño, moldes, nesting y taller). 117 pedidos registrados (mar. 2025 – jul. 2026).
+- [Sol y Tierra: panel operativo](https://carlosvarg1997-sys.github.io/proyectos/sol-y-tierra.html): Cliente real. Panel interno en 4 vistas (Hoy, Preparar, Comprometer, Cobrar) y 93 documentos automáticos para +80 arriendos en 74 colegios (2026). Sin porcentaje de OTIF formal medido.
+- [Marley Coffee: canal B2B](https://carlosvarg1997-sys.github.io/proyectos/marley-coffee.html): Proyecto de título Duoc UC en equipo (no implementado en la empresa). Ciclo B2B con préstamo de máquinas y abastecimiento mensual, calculadora y CRM por roles.
+- [ModoFan: dos rutas digitales](https://carlosvarg1997-sys.github.io/proyectos/modofan.html): Marca en desarrollo sobre operación de Ensutex. Dos rutas: explorar diseños o personalizar. Sin ventas validadas.
+
+## Prácticas formativas
+- Centro de Negocios Duoc UC (proyectos formativos, no empleos directos): casos Club Deportivo Universidad Católica (estrategia de contenidos y audiencias; evaluada con distinción) y Central Mayorista (comportamiento del cliente y segmentación).

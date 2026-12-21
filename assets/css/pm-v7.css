@@ -1,0 +1,611 @@
+/* PM Digital v7 (2026-12-21)
+   Capa final limpia y sobria sobre portfolio-v5.css:
+   - Mantiene ADN oscuro (#131417 / #1C1D21 + acento #FF5A1F medido) y todas las animaciones existentes.
+   - Retira look neón/IA del hero (sin órbitas SVG ni box-shadow difusos).
+   - Corrige los 7 defectos auditados por ux-cro: wordmark, laptop 1280x600, glows, 390px botones, tags flex, profile-film, case-hero h1.
+   - Agrega .pm-flow (micro-esquema cliente <-> equipo interno) y .duoc-band (Centro de Negocios Duoc UC). */
+
+/* 1. Quitar wordmark gigante cortado arriba (libera 79px sobre el pliegue) */
+.wordmark {
+  display: none !important;
+}
+
+/* 2. Hero oscuro y sobrio B2-1 (dos columnas: texto limpio + foto humana) */
+main > .hero,
+.hero {
+  position: relative;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  min-height: min(calc(100svh - var(--header-h) - 28px), 636px) !important;
+  margin: 14px clamp(12px, 2vw, 24px) 0 !important;
+  padding: 0 !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 22px !important;
+  background: linear-gradient(135deg, #131417 0%, #191B20 62%, #141518 100%) !important;
+  box-shadow: 0 18px 44px rgba(8, 9, 12, 0.16) !important;
+  overflow: hidden !important;
+}
+
+.hero__scene,
+.hero__kinetic-bg {
+  display: none !important;
+}
+
+.hero__grid {
+  position: relative;
+  z-index: 2;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.06fr) minmax(300px, 0.94fr) !important;
+  align-items: center !important;
+  gap: clamp(24px, 3.6vw, 56px) !important;
+  width: 100% !important;
+  max-width: 1380px !important;
+  margin: auto !important;
+  padding: clamp(28px, 3.6vw, 50px) clamp(24px, 4.2vw, 64px) clamp(12px, 1.6vw, 20px) !important;
+}
+
+.hero__content {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  max-width: 560px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.hero__content > .eyebrow {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 0 !important;
+  margin: 0 0 18px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  color: #C9CDD6 !important;
+  font: 700 12px/1.3 var(--utility) !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase !important;
+}
+
+.hero__content > .eyebrow::before {
+  content: "";
+  width: 6px !important;
+  height: 6px !important;
+  border-radius: 50% !important;
+  background: #FF5A1F !important;
+  box-shadow: none !important;
+  flex: none;
+}
+
+.hero h1 {
+  margin: 0 0 18px !important;
+  color: #FFFFFF !important;
+  font: 700 clamp(38px, 4.5vw, 64px)/0.98 var(--display) !important;
+  letter-spacing: -0.045em !important;
+  max-width: 11ch !important;
+  text-wrap: balance;
+}
+
+.hero__headline-aside {
+  color: #A2A8B6 !important;
+  font-weight: 500 !important;
+}
+
+.hero__content > p:not(.eyebrow):not(.hero__cred) {
+  margin: 0 0 24px !important;
+  max-width: 40ch !important;
+  color: #CFD3DC !important;
+  font-size: clamp(16px, 1.35vw, 19px) !important;
+  line-height: 1.48 !important;
+}
+
+/* Credencial sobria (sin borde ni halo neón) */
+.hero__content > p.hero__cred,
+.hero__cred {
+  display: block !important;
+  padding: 0 !important;
+  margin: 18px 0 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  color: #9DA3AF !important;
+  font: 500 13px/1.4 var(--utility) !important;
+  letter-spacing: 0.01em !important;
+  white-space: normal !important;
+  max-width: 54ch !important;
+  text-wrap: balance;
+}
+
+/* Botones sólidos sobrios (sin glow radioactivo) */
+.hero__actions {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 10px !important;
+  margin: 0 !important;
+}
+
+.button--molten {
+  border: 1px solid #FF5A1F !important;
+  background: #FF5A1F !important;
+  color: #FFFFFF !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  min-height: 46px !important;
+  padding: 0 22px !important;
+  gap: 8px !important;
+  transition: background-color 180ms ease, transform 180ms ease !important;
+}
+
+.button--molten:hover,
+.button--molten:focus-visible {
+  background: #E24B15 !important;
+  border-color: #E24B15 !important;
+  color: #FFFFFF !important;
+  box-shadow: none !important;
+  transform: translateY(-1px);
+}
+
+.hero__actions .button--ghost-light,
+.contact__actions .button--ghost-light {
+  min-height: 46px !important;
+  padding: 0 20px !important;
+  gap: 8px !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  background: transparent !important;
+  color: #F4F5F7 !important;
+  box-shadow: none !important;
+}
+
+.hero__actions .button--ghost-light:hover,
+.contact__actions .button--ghost-light:hover {
+  border-color: rgba(255, 255, 255, 0.5) !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: #FFFFFF !important;
+}
+
+/* Marco fotográfico humano B2-1 + movimiento sutil (settle + parallax) */
+.hero__media {
+  position: relative;
+  justify-self: end;
+  width: min(100%, 468px);
+  aspect-ratio: 4 / 5;
+  max-height: min(500px, calc(100svh - var(--header-h) - 130px));
+  margin: 0;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #0F1014;
+  overflow: hidden;
+  opacity: 1;
+}
+
+.hero__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: contrast(1.03) brightness(0.95);
+  transform: translate3d(0, var(--hero-py, 0px), 0) scale(1);
+  will-change: transform;
+}
+
+.hero__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(19, 20, 23, 0) 68%, rgba(19, 20, 23, 0.42) 100%);
+  pointer-events: none;
+}
+
+html.js:not(.motion-paused) .hero__media.is-entering img {
+  animation: heroPhotoSettle 900ms cubic-bezier(0.22, 1, 0.36, 1) 1 both;
+}
+
+@keyframes heroPhotoSettle {
+  from { transform: translate3d(0, 0, 0) scale(1.035); opacity: 0.92; }
+  to { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
+}
+
+.hero__bottom {
+  position: relative !important;
+  left: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  z-index: 2;
+  width: 100% !important;
+  max-width: 1380px !important;
+  margin: 0 auto !important;
+  padding: 0 clamp(24px, 4.2vw, 64px) 22px !important;
+  color: #8A909E !important;
+  font: 500 12.5px/1.35 var(--utility) !important;
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Ajuste fino laptop real 1280×600: todo cabe sobre el pliegue */
+@media (min-width: 761px) and (max-height: 700px) {
+  main > .hero,
+  .hero {
+    min-height: min(calc(100svh - var(--header-h) - 22px), 518px) !important;
+    max-height: calc(100svh - var(--header-h) - 18px) !important;
+    margin-top: 10px !important;
+  }
+  .hero__grid {
+    padding: 20px clamp(26px, 3.8vw, 52px) 10px !important;
+    gap: 28px !important;
+  }
+  .hero__content > .eyebrow { margin-bottom: 12px !important; }
+  .hero h1 { font-size: clamp(36px, 3.9vw, 52px) !important; margin-bottom: 12px !important; }
+  .hero__content > p:not(.eyebrow):not(.hero__cred) { font-size: 16.5px !important; margin-bottom: 16px !important; }
+  .hero__cred { margin-top: 12px !important; font-size: 12.5px !important; }
+  .hero__actions .button { min-height: 44px !important; padding: 0 18px !important; }
+  .hero__media {
+    max-height: min(410px, calc(100svh - var(--header-h) - 96px));
+    width: min(100%, 380px);
+    aspect-ratio: 4 / 4.3;
+  }
+  .hero__bottom { padding: 0 clamp(26px, 3.8vw, 52px) 14px !important; }
+}
+
+/* 3. Quitar glows naranjas secundarios exagerados en encabezados/tarjetas */
+.portfolio-v5__section-head .eyebrow,
+.portfolio-v5__profile > .eyebrow {
+  box-shadow: none !important;
+}
+.projects-v6__number { text-shadow: none !important; }
+.projects-v6__link { box-shadow: none !important; }
+
+/* 4. Fix definitivo del hueco flex en .projects-v6__tags li */
+.projects-v6__tags {
+  display: grid !important;
+  gap: 8px !important;
+  width: 100%;
+  max-width: 52ch;
+}
+
+.projects-v6__tags li {
+  display: block !important;
+  position: relative !important;
+  padding: 8px 14px 8px 28px !important;
+  line-height: 1.38 !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-radius: 10px !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+  color: #E6E9EF !important;
+  font-size: 12.5px !important;
+  box-shadow: none !important;
+}
+
+.projects-v6__tags li::before {
+  content: "" !important;
+  position: absolute !important;
+  left: 13px !important;
+  top: 15px !important;
+  width: 6px !important;
+  height: 6px !important;
+  border-radius: 50% !important;
+  background: #FF5A1F !important;
+  box-shadow: none !important;
+}
+
+.projects-v6__tags li strong {
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+  margin-right: 4px !important;
+}
+
+.projects-v6__copy h3 {
+  max-width: 14ch !important;
+  font-size: clamp(30px, 3vw, 42px) !important;
+  line-height: 1.03 !important;
+}
+
+.projects-v6__cover {
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.34) !important;
+}
+
+/* 5. Fix vacío vertical en .profile-film + bloque Centro de Negocios Duoc UC */
+.profile-film {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(236px, 276px) !important;
+  align-items: center !important;
+  gap: clamp(28px, 4vw, 56px) !important;
+  max-width: 1080px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+.profile-film__slot {
+  width: 100% !important;
+  max-width: 276px !important;
+  justify-self: end !important;
+}
+
+.profile-film__frame {
+  width: 100% !important;
+  max-width: 276px !important;
+  justify-self: end !important;
+}
+
+.profile-film__frame.is-cinema {
+  max-width: none !important;
+  width: min(90vw, clamp(196px, calc((88svh - 96px) * 9 / 16 + 28px), 438px)) !important;
+}
+
+.profile-film__intro {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: flex-start !important;
+  text-align: left !important;
+  gap: 12px !important;
+}
+
+.duoc-band {
+  margin: 22px 0 0;
+  padding: 22px 26px;
+  border: 1px solid #CFD2D9;
+  border-left: 4px solid #1C1D21;
+  border-radius: 16px;
+  background: #F8F9FB;
+  color: #1C1D21;
+}
+
+.duoc-band__tag {
+  display: block;
+  margin-bottom: 6px;
+  font: 700 11.5px/1.2 var(--utility);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #B93600;
+}
+
+.duoc-band h3 {
+  margin: 0 0 8px;
+  font: 700 clamp(20px, 2vw, 25px)/1.18 var(--display);
+  letter-spacing: -0.025em;
+  color: #141518;
+}
+
+.duoc-band p {
+  margin: 0;
+  max-width: 74ch;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: #363942;
+}
+
+/* 6. Micro-esquema PM (Cliente externo <-> Regla/IA <-> Equipo interno <-> Resultado) */
+.pm-flow {
+  margin: 26px 0 0;
+  padding: 18px 20px;
+  border: 1px solid rgba(28, 29, 33, 0.14);
+  border-radius: 14px;
+  background: #141518;
+  color: #F4F5F7;
+}
+
+.pm-flow__label {
+  display: block;
+  margin-bottom: 12px;
+  font: 700 11px/1.2 var(--utility);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #FF8E63;
+}
+
+.pm-flow__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+.pm-flow__node {
+  padding: 12px 13px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-top: 2px solid rgba(255, 255, 255, 0.25);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.pm-flow__node--accent {
+  border-top-color: #FF5A1F;
+}
+
+.pm-flow__node small {
+  display: block;
+  margin-bottom: 4px;
+  font: 700 10.5px/1.2 var(--utility);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #A2A8B6;
+}
+
+.pm-flow__node strong {
+  display: block;
+  font: 700 13.5px/1.28 var(--display);
+  color: #FFFFFF;
+}
+
+/* 7. Fix case-hero h1 (máximo 2 líneas, cero wrap gigante de 4-5 líneas) */
+.case-page .case-opening {
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) !important;
+  gap: clamp(22px, 3.8vw, 48px) !important;
+  align-items: end !important;
+}
+
+.case-page .case-hero h1 {
+  font-size: clamp(32px, 3.6vw, 52px) !important;
+  line-height: 1.04 !important;
+  letter-spacing: -0.04em !important;
+  max-width: 16ch !important;
+  text-wrap: balance;
+}
+
+/* 7b. Esquema Sutex OS legible a ancho completo + foto molde física como pie limpio */
+.case-media-duo {
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  gap: 10px !important;
+}
+.case-media-duo__desktop {
+  border-radius: 14px !important;
+  overflow: hidden !important;
+}
+.case-media-duo__desktop img {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 16 / 9 !important;
+  object-fit: contain !important;
+  background: #131417 !important;
+}
+.case-media-duo__mobile {
+  display: grid !important;
+  grid-template-columns: 96px minmax(0, 1fr) !important;
+  align-items: center !important;
+  gap: 14px !important;
+  padding: 8px !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 12px !important;
+  background: #17191E !important;
+}
+.case-media-duo__mobile img {
+  display: block !important;
+  width: 96px !important;
+  height: 76px !important;
+  object-fit: cover !important;
+  border-radius: 8px !important;
+}
+.case-media-duo__mobile figcaption {
+  padding: 0 8px 0 0 !important;
+  background: none !important;
+  color: #D5D9E2 !important;
+  font: 500 12.5px/1.4 var(--utility) !important;
+  border: 0 !important;
+}
+
+/* 8. Fix contacto (selector real .contact__actions) + botones 390px pixel-perfect */
+.contact__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 10px;
+}
+
+@media (max-width: 960px) {
+  .hero__grid {
+    grid-template-columns: 1fr !important;
+    padding: 26px 22px 14px !important;
+    gap: 20px !important;
+  }
+  .hero__media {
+    justify-self: stretch;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    max-height: 240px;
+  }
+  .hero__bottom {
+    padding: 0 22px 18px !important;
+  }
+  .profile-film {
+    grid-template-columns: 1fr !important;
+  }
+  .profile-film__slot,
+  .profile-film__frame {
+    justify-self: center !important;
+    max-width: 300px !important;
+  }
+}
+
+@media (max-width: 760px) {
+  main > .hero,
+  .hero {
+    min-height: 0 !important;
+    margin: 10px 10px 0 !important;
+    border-radius: 18px !important;
+  }
+  .hero h1 {
+    font-size: clamp(34px, 9.6vw, 44px) !important;
+    max-width: 12ch !important;
+    margin-bottom: 12px !important;
+  }
+  .hero__content > p:not(.eyebrow):not(.hero__cred) {
+    font-size: 15.5px !important;
+    margin-bottom: 18px !important;
+  }
+  .hero__actions,
+  .contact__actions {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+    width: 100% !important;
+    align-items: stretch !important;
+  }
+  .hero__actions .button,
+  .contact__actions .button {
+    width: 100% !important;
+    min-height: 46px !important;
+    padding: 10px 12px !important;
+    gap: 6px !important;
+    flex: none !important;
+    justify-content: center !important;
+    text-align: center !important;
+    font-size: 13.5px !important;
+    box-sizing: border-box !important;
+  }
+  .hero__actions .button--molten,
+  .contact__actions .button--molten {
+    grid-column: 1 / -1 !important;
+  }
+  .case-page .case-opening {
+    grid-template-columns: 1fr !important;
+    gap: 14px !important;
+  }
+  .case-page .case-hero h1 {
+    font-size: clamp(28px, 7.6vw, 38px) !important;
+    max-width: 20ch !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__media img,
+  html.js .hero__media.is-entering img {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+    will-change: auto !important;
+  }
+}
+
+html.motion-paused .hero__media img,
+body.motion-paused .hero__media img {
+  animation: none !important;
+  transform: none !important;
+}
+
+/* Reducción sutil de aire muerto en pantallas largas (conservando respiro) */
+.projects-v6,
+.method-v6 {
+  padding-top: clamp(56px, 6.4vw, 88px) !important;
+}
+
+.projects-v6__card {
+  height: auto !important;
+  min-height: min(calc(100svh - var(--header-h) - 120px), 520px) !important;
+}
+
+.projects-v6__cover img {
+  object-fit: cover !important;
+  object-position: center top !important;
+}
