@@ -126,7 +126,42 @@
     });
   };
 
-  // 5. Scroll reveals (transform + opacity via IntersectionObserver, never stuck hidden)
+  // 4b. Case card mini-video previews (IntersectionObserver smart autoplay, poster on reduced-motion)
+  const initCasePreviews = () => {
+    const vids = Array.from(document.querySelectorAll('[data-case-preview]'));
+    if (!vids.length) return;
+    if (isMotionOff() || saveData) {
+      vids.forEach(v => v.pause());
+      return;
+    }
+    const playSafe = v => {
+      v.play().then(() => v.classList.add('is-playing')).catch(() => {});
+    };
+    if (!('IntersectionObserver' in window)) {
+      vids.forEach(playSafe);
+      return;
+    }
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        const v = e.target;
+        if (e.isIntersecting) {
+          if (v.preload === 'none') v.preload = 'metadata';
+          playSafe(v);
+        } else {
+          v.pause();
+        }
+      });
+    }, { rootMargin: '80px 0px', threshold: 0.12 });
+    vids.forEach(v => {
+      v.addEventListener('playing', () => v.classList.add('is-playing'), { once: true });
+      io.observe(v);
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) vids.forEach(v => v.pause());
+    });
+  };
+
+  // 5. Scroll reveals (transform + opacity via IntersectionObserver, directional, never stuck hidden)
   const initReveals = () => {
     const items = Array.from(document.querySelectorAll('[data-reveal]'));
     if (!items.length) return;
@@ -308,6 +343,7 @@
     initScrollProgress();
     initMobileMenu();
     initHeroVideo();
+    initCasePreviews();
     initReveals();
     initFlywheel();
     initCaseConsole();
