@@ -106,52 +106,91 @@
       return;
     }
 
-    // Títulos a ritmo ágil (~44 ms) y copys a ~22 ms, sutil y elegante sin exagerar
+    // Títulos a ritmo editorial ágil y copys fluidos (sin cursor ni saltos)
     const isHeading = /^H[1-6]$/.test(el.tagName);
     const stagger = isHeading
-      ? Math.min(46, 800 / words.length)
-      : Math.min(22, 540 / words.length);
-    const fade = isHeading ? 420 : 320;
+      ? Math.min(42, 460 / words.length)
+      : Math.min(14, 420 / words.length);
+    const fade = isHeading ? 360 : 280;
     words.forEach((w, i) => {
       w.style.transitionDuration = fade + 'ms';
       w.style.transitionDelay = Math.round(delayMs + i * stagger) + 'ms';
     });
 
-    const state = { timer: 0 };
+    const totalMs = Math.round(delayMs + words.length * stagger + fade + 120);
+    const state = { timer: 0, safety: 0 };
     activeTypewriters.set(el, state);
 
-    requestAnimationFrame(() => requestAnimationFrame(() => {
-      if (activeTypewriters.get(el) !== state) return;
+    let revealed = false;
+    const reveal = () => {
+      if (revealed || activeTypewriters.get(el) !== state) return;
+      revealed = true;
+      if (state.safety) clearTimeout(state.safety);
       words.forEach(w => w.classList.remove('is-pending'));
       el.dataset.twDone = 'true';
-    }));
+      state.timer = setTimeout(() => {
+        words.forEach(w => {
+          w.classList.remove('is-pending');
+          w.style.willChange = 'auto';
+        });
+      }, totalMs);
+    };
+
+    state.safety = setTimeout(reveal, 60);
+    requestAnimationFrame(() => requestAnimationFrame(reveal));
   };
-  // Observador de entrada para títulos y copys en las 5 pestañas
+  // Observador de entrada para títulos y copys en todas las vistas (restaura 87c7482/cf0a377)
   const initScrollTypewriter = () => {
-    const heroTargets = [
+    const heroHeadingTargets = [
       document.querySelector('.hero h1'),
       document.querySelector('.case-hero h1')
     ].filter(Boolean);
 
-    heroTargets.forEach(el => {
-      runTypewriter(el, 520, 80);
+    const heroCopyTargets = [
+      document.querySelector('.hero__content > p:not(.eyebrow):not(.hero__cred)'),
+      document.querySelector('.hero__cred'),
+      document.querySelector('.case-hero__lead')
+    ].filter(Boolean);
+
+    heroHeadingTargets.forEach(el => {
+      runTypewriter(el, 420, 40);
+    });
+    heroCopyTargets.forEach((el, idx) => {
+      runTypewriter(el, 360, 120 + idx * 70);
     });
 
     if (!('IntersectionObserver' in window)) return;
 
-    // Solo animar títulos principales para evitar parpadeos en párrafos de texto
-    const scrollTargets = [
+    const immediateTargets = new Set([...heroHeadingTargets, ...heroCopyTargets]);
+
+    const scrollHeadingTargets = [
       ...document.querySelectorAll('.portfolio-v5__section-head h2'),
       ...document.querySelectorAll('.projects-v6__copy h3'),
       ...document.querySelectorAll('.portfolio-v5__profile h2'),
-      ...document.querySelectorAll('.ai-method-card__head h3'),
+      ...document.querySelectorAll('.profile-film__intro h3'),
+      ...document.querySelectorAll('.duoc-band h3'),
+      ...document.querySelectorAll('.ai-demo-card h3'),
       ...document.querySelectorAll('.editorial-card h3'),
       ...document.querySelectorAll('.contact h2'),
       ...document.querySelectorAll('.case-step h2'),
       ...document.querySelectorAll('#aporte h2'),
       ...document.querySelectorAll('.case-end h2')
-    ].filter(el => !heroTargets.includes(el));
+    ].filter(el => !immediateTargets.has(el));
 
+    const scrollCopyTargets = [
+      ...document.querySelectorAll('.portfolio-v5__section-head > p:last-child'),
+      ...document.querySelectorAll('.projects-v6__description'),
+      ...document.querySelectorAll('.method-v6__panel.is-active .method-v6__lead'),
+      ...document.querySelectorAll('.portfolio-v5__profile-lead'),
+      ...document.querySelectorAll('.profile-film__lead'),
+      ...document.querySelectorAll('.duoc-band p'),
+      ...document.querySelectorAll('.ai-demo-card p'),
+      ...document.querySelectorAll('.editorial-card p'),
+      ...document.querySelectorAll('.contact > p:not(.eyebrow)'),
+      ...document.querySelectorAll('.case-step > p:not(.case-step__badge):not(.case-step__status)')
+    ].filter(el => !immediateTargets.has(el));
+
+    const copySet = new Set(scrollCopyTargets);
     const seen = new WeakSet();
     const io = new IntersectionObserver(
       entries => {
@@ -159,13 +198,14 @@
           if (!entry.isIntersecting || seen.has(entry.target)) return;
           seen.add(entry.target);
           io.unobserve(entry.target);
-          runTypewriter(entry.target, 480, 20);
+          const delay = copySet.has(entry.target) ? 95 : 20;
+          runTypewriter(entry.target, 420, delay);
         });
       },
-      { rootMargin: '0px 0px -8% 0px', threshold: 0.15 }
+      { rootMargin: '0px 0px -6% 0px', threshold: 0.1 }
     );
 
-    scrollTargets.forEach(el => io.observe(el));
+    [...scrollHeadingTargets, ...scrollCopyTargets].forEach(el => io.observe(el));
   };
 
   initScrollTypewriter();
