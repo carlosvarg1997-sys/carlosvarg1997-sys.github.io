@@ -471,7 +471,7 @@ body.case-page .v9-btn--ghost .v9-btn__ico { background: rgba(17, 19, 24, 0.07);
   gap: 7px;
 }
 .v9-btn-micro {
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   color: var(--ink-3);
   line-height: 1.32;
   letter-spacing: 0.01em;
@@ -820,7 +820,7 @@ section[id], details[id], article[id] { scroll-margin-top: 84px; }
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -870,7 +870,7 @@ section[id], details[id], article[id] { scroll-margin-top: 84px; }
   border-radius: var(--radius-pill);
   border: 1px solid rgba(255, 255, 255, 0.1);
   background: rgba(255, 255, 255, 0.03);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -972,7 +972,7 @@ section[id], details[id], article[id] { scroll-margin-top: 84px; }
   border-radius: var(--radius-pill);
   background: rgba(7, 8, 11, 0.78);
   border: 1px solid rgba(255, 255, 255, 0.14);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.1em;
   color: #fff;
@@ -987,7 +987,7 @@ section[id], details[id], article[id] { scroll-margin-top: 84px; }
   flex: 1;
 }
 .v9-case-card__kicker {
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -1183,7 +1183,7 @@ section[id], details[id], article[id] { scroll-margin-top: 84px; }
 .v9-stage-btn b {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   opacity: 0.85;
 }
 .v9-stage-btn[data-stage-btn='0'] { left: 50%; top: 9%; }
@@ -1302,7 +1302,7 @@ section[id], details[id], article[id] { scroll-margin-top: 84px; }
   align-items: center;
 }
 .v9-authority__kicker {
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -1582,7 +1582,7 @@ section[id], details[id], article[id] { scroll-margin-top: 84px; }
   color: var(--ink-2);
 }
 .case-eyebrow {
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -1810,7 +1810,7 @@ section[id], details[id], article[id] { scroll-margin-top: 84px; }
   border: 1px solid rgba(255, 255, 255, 0.12);
   background: rgba(255, 255, 255, 0.04);
   color: #c2c9d4;
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   font-weight: 600;
   cursor: pointer;
   transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
@@ -2104,3 +2104,51 @@ section[id], details[id], article[id] { scroll-margin-top: 84px; }
   .hero__video.is-playing, .hero-float, .v9-ticker__track, .hero__pulse, .v9-case-card__live::before { animation: none !important; }
   .v9-ring__spoke, .v9-ring__arc, .v9-btn, .v9-bezel, .v9-case-card__media img, .v9-case-card__media video { transition: none !important; }
 }
+
+/* ===== 24-dic · título, cifra, lectura, contraste y menos recorrido ===== */
+.hero__titulo{display:flex;flex-direction:column;align-items:center;gap:14px;margin:0}
+.hero__titulo>span{display:block}
+.hero__lema{font-size:clamp(1.02rem,1.5vw,1.22rem);color:var(--ink-2);margin:0;text-align:center}
+.hero__cifra{font-size:.95rem;line-height:1.5;color:#fff;margin:0;padding:10px 16px;border:1px solid rgba(255,255,255,.18);border-radius:14px;max-width:54ch;text-align:center}
+.hero__cifra strong{color:#ffb295;font-size:1.12em}
+
+/* Letra oscura sobre naranjo: 5,96 de contraste (la blanca daba 3,12) */
+.v9-nav__cta,.v9-btn--primary,.skip,.v9-stage-btn.is-active,.case-stage__tab.is-active{color:#111318}
+.v9-stage-btn.is-active *,.case-stage__tab.is-active *{color:#111318}
+.v9-btn--primary .v9-btn__ico{background:rgba(17,19,24,.14);color:#111318}
+body.case-page .case-step__badge{color:#C2410C}
+
+/* Nada bajo 12 px */
+.v9-btn-micro,.v9-eyebrow,.hero__eyebrow,.v9-case-card__num,.v9-case-card__live,.v9-case-card__kicker,.v9-ticker__item,.v9-authority__kicker,.v9-idea-card__num,.v9-idea-card__tag,.v9-stage-btn b,.v9-stage-btn span,.v9-tool-item small,.case-step__badge,.case-step__media-tag,.case-eyebrow,.case-hero__meta dt,.pm-flow__label,.pm-flow__node small,.pm-flow__node span,.case-media-card__bar,.case-media-card__bar span,.case-stage__status,.v9-btn-micro span,.v9-ring__core-name{font-size:12px!important}
+.hero-float__chrome{font-size:12px!important;letter-spacing:.04em;gap:8px;white-space:nowrap;overflow:hidden}
+
+/* Una sola caja con el estado de cada caso */
+.case-estado{margin-top:8px;padding:18px 20px;border:1px solid rgba(17,19,24,.12);border-radius:18px;background:#fff}
+.case-estado h3{margin:0 0 10px;font-size:1.02rem;font-weight:800;color:#111318}
+.case-estado ul{display:grid;gap:8px;margin:0;padding-left:18px}
+.case-estado li{list-style:disc;font-size:.95rem;line-height:1.55;color:#2f333b}
+
+/* Pausar movimiento */
+.sin-movimiento *,.sin-movimiento *::before,.sin-movimiento *::after{animation-play-state:paused!important}
+.v9-pausa{min-height:44px;margin:4px auto 0;padding:0 16px;border:0;background:transparent;color:inherit;opacity:.85;font:600 13px/1.2 var(--font-sans);text-decoration:underline;cursor:pointer}
+
+/* Portada más corta en celular */
+.v9-plegar{display:none}
+@media (max-width:640px){
+  .hero{max-height:none}
+  .hero__inner{gap:14px}
+  .hero__h1{font-size:.8rem;letter-spacing:.04em}
+  .js-plegar .v9-plegar{display:flex;width:100%;justify-content:center;margin-top:16px}
+  .js-plegar .v9-plegable:not(.abierto) .v9-wrap>*:not(.v9-head):not(.v9-plegar){display:none}
+  .js-plegar .v9-plegable .v9-head{margin-bottom:0}
+  .js-plegar .v9-plegable{padding-block:24px}
+  .hero{padding-bottom:32px}
+  #casos.v9-section,#contacto.v9-section{padding-block:40px}
+  .hero__copy,.v9-lead,.v9-case-card__copy,.v9-case-card__evidence li,.case-step p,.case-estado li,.case-hero__meta dd,.case-media-card__caption{font-size:1rem!important}
+  .hero__cifra,.hero__cred{font-size:.9rem}
+  .v9-case-card__evidence li+li{display:none}
+  .v9-case-card__copy{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+}
+body.case-page .case-eyebrow{color:#C2410C}
+.case-next__card span{font-size:12px!important}
+@media (max-width:400px){.v9-nav__cta{padding-inline:10px}.v9-nav__cta-ico{display:none!important}.v9-nav__brand{padding-right:4px}}

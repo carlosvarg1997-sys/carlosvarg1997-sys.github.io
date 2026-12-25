@@ -353,3 +353,59 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, { once: true });
   else boot();
 })();
+
+// 24-dic · Pausar movimiento y secciones plegadas en celular
+(() => {
+  const raiz = document.documentElement;
+  const CLAVE = 'cv_sin_movimiento';
+  const botones = [...document.querySelectorAll('[data-pausa]')];
+  let pausado = false;
+  try { pausado = localStorage.getItem(CLAVE) === '1'; } catch (e) {}
+  const aplicar = () => {
+    raiz.classList.toggle('sin-movimiento', pausado);
+    raiz.classList.toggle('motion-paused', pausado);
+    botones.forEach((b) => {
+      b.setAttribute('aria-pressed', String(pausado));
+      b.textContent = pausado ? 'Reanudar movimiento' : 'Pausar movimiento';
+    });
+    if (pausado) document.querySelectorAll('video').forEach((v) => v.pause());
+  };
+  botones.forEach((b) => b.addEventListener('click', () => {
+    pausado = !pausado;
+    try { localStorage.setItem(CLAVE, pausado ? '1' : '0'); } catch (e) {}
+    aplicar();
+    if (!pausado) document.querySelectorAll('video').forEach((v) => {
+      const r = v.getBoundingClientRect();
+      if (r.width && r.bottom > 0 && r.top < window.innerHeight) v.play().catch(() => {});
+    });
+  }));
+  document.addEventListener('play', (e) => { if (pausado && e.target.tagName === 'VIDEO') e.target.pause(); }, true);
+  aplicar();
+
+  const plegables = [...document.querySelectorAll('.v9-plegable')];
+  if (!plegables.length) return;
+  raiz.classList.add('js-plegar');
+  const marcar = (s, abierto) => {
+    s.classList.toggle('abierto', abierto);
+    const b = s.querySelector('.v9-plegar');
+    if (!b) return;
+    b.setAttribute('aria-expanded', String(abierto));
+    b.querySelector('span').textContent = abierto ? b.dataset.cerrar : b.dataset.abrir;
+  };
+  plegables.forEach((s) => {
+    const b = s.querySelector('.v9-plegar');
+    if (b) b.addEventListener('click', () => {
+      const abrir = !s.classList.contains('abierto');
+      marcar(s, abrir);
+      if (!abrir) s.scrollIntoView({ block: 'start' });
+    });
+  });
+  const abrirDestino = (hash) => {
+    const destino = hash && hash.length > 1 && document.querySelector(hash);
+    const s = destino && destino.closest('.v9-plegable');
+    if (s) marcar(s, true);
+  };
+  document.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener('click', () => abrirDestino(a.getAttribute('href'))));
+  window.addEventListener('hashchange', () => abrirDestino(location.hash));
+  abrirDestino(location.hash);
+})();
