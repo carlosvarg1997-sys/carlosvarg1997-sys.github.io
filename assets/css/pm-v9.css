@@ -2118,6 +2118,10 @@ section[id], details[id], article[id] { scroll-margin-top: 84px; }
 .v9-btn--primary .v9-btn__ico{background:rgba(17,19,24,.14);color:#111318}
 body.case-page .case-step__badge{color:#C2410C}
 
+/* Sin globos sobre los títulos */
+.hero__eyebrow{background:none;border:0;padding:0;border-radius:0;backdrop-filter:none;-webkit-backdrop-filter:none}
+.hero__pulse{display:none}
+
 /* Nada bajo 12 px */
 .v9-btn-micro,.v9-eyebrow,.hero__eyebrow,.v9-case-card__num,.v9-case-card__live,.v9-case-card__kicker,.v9-ticker__item,.v9-authority__kicker,.v9-idea-card__num,.v9-idea-card__tag,.v9-stage-btn b,.v9-stage-btn span,.v9-tool-item small,.case-step__badge,.case-step__media-tag,.case-eyebrow,.case-hero__meta dt,.pm-flow__label,.pm-flow__node small,.pm-flow__node span,.case-media-card__bar,.case-media-card__bar span,.case-stage__status,.v9-btn-micro span,.v9-ring__core-name{font-size:12px!important}
 .hero-float__chrome{font-size:12px!important;letter-spacing:.04em;gap:8px;white-space:nowrap;overflow:hidden}
