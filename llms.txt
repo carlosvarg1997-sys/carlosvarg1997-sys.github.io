@@ -11,10 +11,10 @@
 - CV en PDF: https://carlosvarg1997-sys.github.io/assets/cv/Carlos_Vargas_CV_Product_Design_Growth_IA_ATS.pdf
 
 ## Casos documentados y alcance honesto
-1. **Ensutex (negocio propio desde 2023; web, CRM y Sutex OS en 2026):** cotizador guiado en 4 pasos (Producto, Idea visual, Tallas con guía, Datos del pedido), bandeja unificada sitio/correo sin duplicados y Sutex OS con nesting (ordenado automático del pedido para impresión y corte). Evidencia: 117 pedidos registrados (mar. 2025 – jul. 2026, calculados por fecha estimada de entrega porque la migración del 14-jun-2026 alteró la fecha de creación). Estado: sitio y cotizador activos; Asu en WhatsApp hoy en pausa.
-2. **Sol y Tierra (cliente real desde jul. 2026):** diagnóstico de temporada (43/54 entregas el día anterior al acto, 28 de noche; 539/1.454 alumnos con tallas combinadas), solicitud guiada en 5 pasos para colegios y CRM operativo en 4 vistas (Hoy, Preparar, Comprometer y Cobrar). Evidencia: +80 arriendos en 74 colegios y 93 documentos automáticos en 2026 para lograr pedidos completos con menos errores y entregas más ordenadas. No se publican porcentajes sin línea base ni montos.
+1. **Ensutex (negocio propio desde 2023; web, CRM y Sutex OS en 2026):** cotizador guiado en 3 pasos (Producto, Configura y estima, Tus datos), bandeja unificada sitio/correo sin duplicados y Sutex OS con nesting (ordenado automático del pedido para impresión y corte). Evidencia: 117 pedidos registrados (mar. 2025 – jul. 2026, calculados por fecha estimada de entrega porque la migración del 14-jun-2026 alteró la fecha de creación). Estado: sitio y cotizador activos; Asu en WhatsApp hoy en pausa.
+2. **Sol y Tierra (cliente real desde jul. 2026):** diagnóstico de temporada (43/54 entregas el día anterior al acto, 28 de noche; 539/1.454 alumnos con tallas combinadas), solicitud guiada en 5 pasos para colegios y CRM operativo en 4 vistas (Hoy, Preparar, Comprometer y Cobrar). Evidencia: +80 arriendos en 74 colegios y 93 documentos automáticos en 2026 para recibir cada pedido con sus tallas completas. No se publican porcentajes sin línea base ni montos.
 3. **Marley Coffee (proyecto de título en equipo, Duoc UC, 2026):** propuesta B2B para HORECA, oficinas y conveniencia basada en préstamo de máquinas con abastecimiento mensual de café e insumos, recorrido guiado y CRM por roles. Evaluación: 10 heurísticas de Nielsen y pruebas móviles. Aclaración: no implementado comercialmente en la empresa.
-4. **ModoFan (marca propia en desarrollo):** reutiliza la capacidad productiva de Ensutex separando dos rutas de compra: elegir un diseño listo o personalizar una idea propia. Sitio de muestra: https://ensutex.com/modofan. Aclaración: en desarrollo, sin ventas validadas ni pago en línea todavía.
+4. **ModoFan (marca propia en desarrollo):** reutiliza la capacidad productiva de Ensutex separando dos rutas de compra: elegir un diseño listo o personalizar una idea propia. Aclaración: en desarrollo, sin ventas validadas ni pago en línea todavía.
 
 ## Prácticas formativas y alcance técnico
 - **Centro de Negocios Duoc UC:** apoyo formativo en Club Deportivo Universidad Católica (estrategia de contenidos y audiencias, evaluada con distinción) y Central Mayorista (comportamiento del cliente y segmentación). Fueron prácticas formativas, no empleos directos en esas empresas.
@@ -23,6 +23,5 @@
 
 ## Contacto verificado
 - Correo: carlosvarg1997@gmail.com
-- Teléfono / WhatsApp: +56 9 5928 8861
 - LinkedIn: https://www.linkedin.com/in/carlosvargasmkt/
 - Ubicación: Santiago, Chile (modalidad remota o flexible)
