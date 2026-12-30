@@ -2186,3 +2186,10 @@ body.case-page .case-eyebrow{color:#C2410C}
  .hero__scrim{background:linear-gradient(180deg,rgba(14,18,27,.30),rgba(14,18,27,.54) 45%,transparent 70%,var(--bg) 100%)}
  .hero__perfil,.hero__propuesta,.hero__copy,.hero__cred--perfil{text-shadow:0 1px 10px rgba(0,0,0,.70)}
 }
+
+/* Capturas actuales: no recortar, distorsionar ni ampliar por hover. */
+.v9-case-card__media img.v9-case-current{object-fit:contain;object-position:center;background:#10141f}
+.v9-case-card:hover .v9-case-card__media img.v9-case-current{transform:none}
+.hero-float__screen img[src*="-home-live-20261230"]{object-fit:contain;object-position:center;background:#10141f}
+
+@media(min-width:1361px){.hero-float--1{left:18px}.hero-float--2{right:18px}.hero-float--3{left:18px}.hero-float--4{right:18px}}
