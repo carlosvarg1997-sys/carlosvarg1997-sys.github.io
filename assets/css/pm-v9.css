@@ -2176,3 +2176,13 @@ body.case-page .case-eyebrow{color:#C2410C}
 }
 
 .hero__cred--perfil{border:0;margin:0;padding:0;color:var(--ink-2);width:auto}
+
+/* Recupera el fondo editorial V9/V7 del propio portafolio, sin crear fotos nuevas. */
+.hero::before{content:"";position:absolute;inset:0;z-index:-4;pointer-events:none;background-image:linear-gradient(180deg,rgba(12,16,25,.06) 0%,rgba(12,16,25,.16) 60%,#0e121b 100%),url("../video/hero-pm-flow-poster.webp");background-size:cover;background-position:center;opacity:.96}
+.hero__grid-bg{opacity:.36}
+.hero__scrim{background:radial-gradient(ellipse 46% 52% at 50% 48%,rgba(14,18,27,.72) 0%,rgba(14,18,27,.50) 56%,rgba(14,18,27,.10) 100%),linear-gradient(180deg,rgba(14,18,27,.29) 0%,transparent 25%,transparent 76%,var(--bg) 100%)}
+@media(max-width:860px){
+ .hero::before{inset:0 0 auto;height:510px;background-image:linear-gradient(180deg,rgba(12,16,25,.41),rgba(12,16,25,.65) 46%,#0e121b 100%),url("../img/v7/hero-manos-flujo-640.webp");background-position:center 48%;opacity:.90}
+ .hero__scrim{background:linear-gradient(180deg,rgba(14,18,27,.30),rgba(14,18,27,.54) 45%,transparent 70%,var(--bg) 100%)}
+ .hero__perfil,.hero__propuesta,.hero__copy,.hero__cred--perfil{text-shadow:0 1px 10px rgba(0,0,0,.70)}
+}
