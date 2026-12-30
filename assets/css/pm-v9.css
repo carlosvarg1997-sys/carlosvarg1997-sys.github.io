@@ -2156,3 +2156,23 @@ body.case-page .case-step__badge{color:#C2410C}
 body.case-page .case-eyebrow{color:#C2410C}
 .case-next__card span{font-size:12px!important}
 @media (max-width:400px){.v9-nav__cta{padding-inline:10px}.v9-nav__cta-ico{display:none!important}.v9-nav__brand{padding-right:4px}}
+
+/* 30-dic · Recuperación de portada V11 centrada en el perfil; los casos son evidencia. */
+.hero__perfil{display:flex;flex-direction:column;align-items:center;gap:.17em;margin:0;max-width:100%;font-size:clamp(2.1rem,5vw,4.1rem);line-height:1.07}
+.hero__rol{display:block;max-width:100%;font:600 clamp(1rem,2.1vw,1.7rem)/1.2 var(--font-sans);letter-spacing:.025em;color:#ffb295}
+.hero__propuesta{font:800 clamp(1.15rem,2vw,1.65rem)/1.22 var(--font-display);margin:0;max-width:29ch;color:white;text-wrap:balance}
+@media(max-width:860px){
+ .hero__stage{position:relative;inset:auto;z-index:0;width:100%;max-width:500px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;overflow:visible;order:0}
+ .hero-float{position:relative;inset:auto;width:100%;opacity:1;transform:none;animation:none;border-radius:12px;padding:3px}
+ .hero-float__chrome{padding:5px 5px;border-radius:8px 8px 0 0;letter-spacing:0!important;font-size:12px!important;gap:3px}
+ .hero-float__chrome>span:last-child{display:none}
+ .hero-float__screen{border-radius:0 0 8px 8px;aspect-ratio:16 / 9}
+ .hero-float__screen img{object-fit:contain;object-position:center;background:#10141f}
+ .hero__perfil{font-size:clamp(2rem,9vw,2.8rem)}
+ .hero__rol{font-size:clamp(.95rem,4.7vw,1.25rem)}
+ .hero__inner{gap:13px}
+ .hero__copy{max-width:42ch}
+ .hero__propuesta{font-size:clamp(1.1rem,5vw,1.4rem)}
+}
+
+.hero__cred--perfil{border:0;margin:0;padding:0;color:var(--ink-2);width:auto}
