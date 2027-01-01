@@ -63,7 +63,9 @@
         requestAnimationFrame(update);
       }
     }, { passive: true });
-    update();
+    // Avoid forcing the first full-page layout before the browser has painted.
+    // Existing scroll events still update the indicator immediately.
+    requestAnimationFrame(() => requestAnimationFrame(update));
   };
 
   // 3. Mobile menu overlay (smooth morphing hamburger)
@@ -141,20 +143,24 @@
       vids.forEach(playSafe);
       return;
     }
-    const io = new IntersectionObserver(entries => {
+    const makeObserver = (options, minimum) => new IntersectionObserver(entries => {
       entries.forEach(e => {
         const v = e.target;
-        if (e.isIntersecting) {
+        if (e.isIntersecting && e.intersectionRatio >= minimum) {
           if (v.preload === 'none') v.preload = 'metadata';
           playSafe(v);
         } else {
           v.pause();
         }
       });
-    }, { rootMargin: '80px 0px', threshold: 0.12 });
+    }, options);
+    // Home previews decode only when half the actual video is visible.
+    // Keep the old observer on standalone project pages.
+    const homeIO = makeObserver({ rootMargin: '0px', threshold: 0.5 }, 0.5);
+    const io = makeObserver({ rootMargin: '80px 0px', threshold: 0.12 }, 0);
     vids.forEach(v => {
       v.addEventListener('playing', () => v.classList.add('is-playing'), { once: true });
-      io.observe(v);
+      (v.closest('[data-project-track]') ? homeIO : io).observe(v);
     });
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) vids.forEach(v => v.pause());
