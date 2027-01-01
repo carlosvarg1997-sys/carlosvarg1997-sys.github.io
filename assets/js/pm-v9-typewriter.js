@@ -39,7 +39,16 @@
         frag.appendChild(span);
         if (!/\s/.test(ch) || i > 0) chars.push(span);
       }
-      node.replaceWith(frag);
+      // Preserve the anonymous flex item of the home H1 while typing.
+      // Character spans must NOT become direct children of the column.
+      if (el.classList.contains('hero__perfil') && node.parentElement === el) {
+        const line = document.createElement('span');
+        line.className = 'ty-flex-line';
+        line.appendChild(frag);
+        node.replaceWith(line);
+      } else {
+        node.replaceWith(frag);
+      }
     });
     return chars;
   }
