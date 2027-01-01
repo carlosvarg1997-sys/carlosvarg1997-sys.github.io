@@ -2202,3 +2202,75 @@ body.case-page .case-eyebrow{color:#C2410C}
 .case-evidence-link:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .case-evidence-link img{cursor:zoom-in}
 .case-evidence-link__hint{display:block;font-size:.82rem;line-height:1.4;padding:5px 0;text-align:center;text-decoration:underline;text-underline-offset:3px}
+
+/* Home: perfil primero, evidencia editorial independiente. */
+.hero{min-height:min(100svh,820px);max-height:none;padding-bottom:72px}
+.hero__ctas{width:auto;align-items:center}
+.hero__ctas .v9-btn-group{min-width:0;width:auto}
+.v9-projects{padding-block:clamp(38px,6vw,76px)}
+.v9-projects .v9-head{margin-bottom:18px;max-width:74ch}
+.v9-project-controls{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin:0 3px 14px}
+.v9-project-controls button{min-height:44px;min-width:44px;border:1px solid #ffffff38;border-radius:10px;background:#151b27;color:#fff;padding:8px 13px;font:inherit;font-size:.85rem;cursor:pointer}
+.v9-project-controls button:focus-visible,.v9-project-track:focus-visible,.v9-project-detail summary:focus-visible,.v9-projects .v9-case-card__media:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.v9-project-controls button[disabled]{display:none}
+.v9-project-track.v9-cases-grid{display:flex;align-items:flex-start;gap:18px;overflow-x:auto;overscroll-behavior-x:contain;scroll-behavior:auto;scrollbar-width:thin;scrollbar-color:#5b6373 transparent;padding:3px 0 12px;max-width:100%;overflow-anchor:none}
+.v9-project-track .v9-case-card{flex:0 0 min(43%,485px);min-width:0;max-width:none;transform:none!important}
+.v9-project-track .v9-case-card__media{aspect-ratio:auto;text-decoration:none;color:inherit;overflow:visible}
+.v9-project-visual{aspect-ratio:16/10;position:relative;overflow:hidden;background:#10141f}
+.v9-project-visual img,.v9-project-visual video{width:100%;height:100%;object-fit:contain!important;object-position:center!important;transform:none!important}
+.v9-project-label{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 15px 12px;min-height:56px}
+.v9-project-label h3{font-size:clamp(1.05rem,1.6vw,1.35rem);margin:0}
+.v9-project-label>span{font-size:1.15rem;color:#ffb295;flex:none}
+.v9-project-track .v9-case-card__body{padding:0 15px 13px;display:block}
+.v9-project-detail summary{font-size:.86rem;color:var(--ink-2);cursor:pointer;min-height:30px;display:list-item;padding-top:7px}
+.v9-project-detail[open] .v9-case-card__kicker{display:block;margin:10px 0}
+.v9-project-detail .v9-case-card__copy{display:block;overflow:visible;margin:10px 0}
+.v9-project-detail .v9-case-card__evidence li+li{display:list-item}
+.v9-project-track .v9-case-card__foot:empty{display:none}
+@media(max-width:860px){
+ .hero{min-height:min(100svh,700px);padding-top:104px;padding-bottom:48px}
+ .hero__inner{gap:18px}
+ .hero__ctas{width:auto}
+ .v9-projects .v9-head{margin-bottom:12px}
+ .v9-project-controls{justify-content:flex-start;margin-bottom:10px}
+ .v9-project-track.v9-cases-grid{gap:13px}
+ .v9-project-track .v9-case-card{flex-basis:84%}
+ .v9-project-label{padding:12px 11px;min-height:62px}
+ .v9-project-track .v9-case-card__body{padding:0 11px 9px}
+}
+@media(prefers-reduced-motion:reduce){.v9-project-track{scroll-behavior:auto!important}}
+
+.hero__identity,.hero__pitch{display:flex;flex-direction:column;align-items:center;max-width:100%;gap:8px}
+.hero__identity{gap:10px}
+.hero__pitch .hero__copy{margin:0}
+.hero__inner{gap:23px}
+.hero__ctas{margin-top:0}
+.hero__inner .v9-pausa{margin-top:-10px}
+.v9-projects{background:linear-gradient(180deg,#151a25 0%,#0e121b 100%);border-top:1px solid rgba(255,255,255,.08)}
+.v9-projects .v9-head{display:block;text-align:left;margin:0 0 10px}
+.v9-projects .v9-h2{font-size:clamp(1.9rem,3.8vw,3.15rem);line-height:1.08;margin:0}
+.v9-projects .v9-subtitle{font-size:clamp(1rem,1.5vw,1.17rem);margin:6px 0}
+.v9-project-controls{margin-top:0}
+.v9-project-note{font-size:.82rem;color:var(--ink-3);margin:12px 0 0;line-height:1.5}
+.v9-project-meta{display:flex;align-items:center;gap:10px;padding:9px 12px 0}
+.v9-project-meta .v9-case-card__num,.v9-project-meta .v9-case-card__live{position:static;padding:0;background:none;border:0;font-size:.68rem;letter-spacing:.08em;color:#ffb295;backdrop-filter:none}
+.v9-project-meta .v9-case-card__live::before{display:none}
+.v9-project-label{padding-top:8px;padding-bottom:7px;min-height:52px}
+@media(max-width:860px){
+ .hero{min-height:min(100svh,625px);padding-top:94px;padding-bottom:30px}
+ .hero::before{height:100%;background-image:linear-gradient(180deg,rgba(12,16,25,.41),rgba(12,16,25,.65) 46%,#0e121b 100%),url("../img/v7/hero-manos-flujo-640.webp")}
+ .hero__inner{gap:17px}
+ .hero__identity{gap:7px}
+ .hero__cred--perfil{font-size:.84rem;line-height:1.35}
+ .hero__pitch{gap:8px}
+ .hero__copy{font-size:.94rem!important;line-height:1.52}
+ .hero__inner .v9-pausa{margin-top:-8px}
+ .v9-projects{padding-top:29px}
+ .v9-project-label{min-height:49px}
+}
+
+/* Sin controles visuales del carrusel: acceso por teclado y lector de pantalla. */
+.v9-projects .v9-wrap{position:relative}
+.v9-project-controls{position:absolute;right:0;top:0;width:1px;height:1px;margin:0!important;overflow:visible;display:block}
+.v9-project-controls [data-project-pause]{position:absolute;width:1px;height:1px;min-width:0;min-height:0;margin:0;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.v9-project-controls [data-project-pause]:focus-visible{width:max-content;height:auto;min-height:44px;padding:8px 13px;border:1px solid #ffffff38;clip-path:none;right:0;top:0;z-index:4}
