@@ -2274,3 +2274,8 @@ body.case-page .case-eyebrow{color:#C2410C}
 .v9-project-controls{position:absolute;right:0;top:0;width:1px;height:1px;margin:0!important;overflow:visible;display:block}
 .v9-project-controls [data-project-pause]{position:absolute;width:1px;height:1px;min-width:0;min-height:0;margin:0;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .v9-project-controls [data-project-pause]:focus-visible{width:max-content;height:auto;min-height:44px;padding:8px 13px;border:1px solid #ffffff38;clip-path:none;right:0;top:0;z-index:4}
+
+/* Home: el control global sigue accesible al foco, sin competir con el CTA.
+   El carrusel mantiene el control independiente existente. */
+.hero__inner .v9-pausa{position:absolute;width:1px;height:1px;min-width:0;min-height:0;padding:0;margin:0!important;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.hero__inner .v9-pausa:focus-visible{position:static;width:auto;height:auto;min-height:44px;padding:0 16px;margin-top:-8px!important;clip-path:none;overflow:visible;outline:2px solid var(--accent);outline-offset:3px}
